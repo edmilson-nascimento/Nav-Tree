@@ -26,7 +26,7 @@ Após, é exibido o relatório com um `hotspot` que simboliza uma `navegação t
 
 A lista é expandida ao clicar no ícone da pasta, fazendo com que mais detalhes sejam exibidos, e no caso, voos da cia aérea referente.
 
-![Second Click](./img/click-02.png?1518610742)
+![Second Click](./img/click-02.png)
 
 Essa funcionalidade é explicada nos métodos abaixo.
 
