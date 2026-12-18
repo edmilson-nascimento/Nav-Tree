@@ -374,14 +374,16 @@ Este é responsável pelo acesso as tabelas e busca das informações no banco d
 
       select *
         into table scarr
-        from scarr .
+        from scarr
+       order by primary key .
     else .
 
       select *
         into table scarr
         from scarr
-       where (filter) .
-     endif .
+       where (filter)
+       order by primary key .
+    endif .
 
     if sy-subrc eq 0 .
 
@@ -406,6 +408,8 @@ Este é responsável pelo acesso as tabelas e busca das informações no banco d
         from sflight
          for all entries in scarr
        where (filter) .
+
+      sort sflight by carrid connid fldate .
 
     endif .
 

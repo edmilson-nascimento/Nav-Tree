@@ -396,13 +396,15 @@ class lcl_report implementation.
 
       select *
         into table scarr
-        from scarr .
+        from scarr
+       order by primary key .
     else .
 
       select *
         into table scarr
         from scarr
-       where (filter) .
+       where (filter)
+       order by primary key .
     endif .
 
     if sy-subrc eq 0 .
@@ -428,6 +430,8 @@ class lcl_report implementation.
         from sflight
          for all entries in scarr
        where (filter) .
+
+      sort sflight by carrid connid fldate .
 
     endif .
 
