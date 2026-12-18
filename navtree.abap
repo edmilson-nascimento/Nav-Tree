@@ -1,4 +1,4 @@
-report navtree message-id >0 .
+report navtree .
 
 *--------------------------------------------------------------------*
 *- Tipos SAP
@@ -159,7 +159,6 @@ class lcl_report implementation.
 
         columns->set_optimize( 'X' ).
         column ?= columns->get_column( 'NAVTREE' ).
-        column->set_icon( if_salv_c_bool_sap=>true ).
         column->set_cell_type( if_salv_c_cell_type=>hotspot ).
         column->set_long_text( 'Nível' ).
         column->set_symbol( if_salv_c_bool_sap=>true ).
@@ -316,10 +315,6 @@ class lcl_report implementation.
   endmethod .
 
   method del_items .
-
-    data:
-      index type syindex,
-      line  type sflight.
 
     field-symbols:
       <line> type me->ty_out .

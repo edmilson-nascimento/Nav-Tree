@@ -96,7 +96,6 @@ Tendo o objetivo de exibir as informações, fazer considerações finais refere
 
         columns->set_optimize( 'X' ).
         column ?= columns->get_column( 'NAVTREE' ).
-        column->set_icon( if_salv_c_bool_sap=>true ).
         column->set_cell_type( if_salv_c_cell_type=>hotspot ).
         column->set_long_text( 'Nível' ).
         column->set_symbol( if_salv_c_bool_sap=>true ).
@@ -282,10 +281,6 @@ Esse método, detém a chamada de outros dois métodos, de acordo com o ícone q
 Ao clicar no ícone, quando já foi expandido, o usuário pode também recolher essa lista, e isso é contemplado na rotina a seguir.
 ```abap
   method del_items .
-
-    data:
-      index type syindex,
-      line  type sflight .
 
     field-symbols:
       <line> type me->ty_out .
