@@ -6,14 +6,21 @@
 ![SAP](https://img.shields.io/badge/SAP-0FAAFF?style=flat&logo=sap&logoColor=white)
 ![ABAP OO](https://img.shields.io/badge/ABAP_OO-276DC3?style=flat&logo=sap&logoColor=white)
 [![SAP on-premise](https://img.shields.io/badge/SAP-on--premise-blue?style=flat)](https://www.sap.com/index.html)
-[![Commits](https://img.shields.io/github/commit-activity/t/edmilson-nascimento/file-application-server?style=flat)](https://github.com/edmilson-nascimento/file-application-server)
 
 
-> 🗘 Este documento, assim como o negócio, está em constante fase de melhoria e adaptação.
+> 🗘 Este documento está em constante fase de melhoria e adaptação.
 
-Não encontrei um nome mais simples para ser título do projeto, logo, eu informei como ST12 ~~porque o projeto é meu e eu coloco o nome mais fácil de ser encontrado por mim depois~~ por ser um ALV semelhante ao exibido pela transação ST12. Desconsiderar algum problema de indentação. Eu tenho um sério problema de limitação do `case`. Como ABAP não é uma linguagem `case sensitive`, ~~é muita perda de tempo querer colocar tamanho de fonte em `upper case`~~ eu não vejo necessidade de alterar o `case` sendo que o editor já separa com cores diferentes as palavras reservadas. Mas ~~o desenvolvedor não consegue ver as cores diferentes e ainda quer colocar em case diferente~~ os outros ABAPers que compartilham o mesmo usuário pensam diferente de mim, então eu faço sem `Pretty Printer`.
+Neste exemplo eu mostro como seria se, dentro de um relatório ALV, eu pudesse expandir os itens (ou qualquer outra informação) de forma que fique como um _subtotal ao contrário_, simulando uma navegação em árvore. Foi usada a classe `CL_SALV_TABLE`. Os dados de demonstração de Companhias Aéreas (`SCARR`) são exibidos e, ao expandir, são mostrados os voos (`SFLIGHT`) referentes à companhia. As aplicações são ilimitadas, basta **saber adequar seu cenário com a tecnologia que melhor atende**.
 
-Neste exemplo eu tenho uma mostra de como seria se dentro de um relatório eu pudesse expandir os Itens (ou qualquer outra informação que seja) de forma que fique como um _subtotal ao contrário_. Como padrão na maioria dos meus desenvolvimentos, foi usado a classe `CL_GUI_ALV_GRID`. Alguns dados de Companhias Aéreas serão exibidos e após expandir serão mostrados os vôos referente a cia aérea. As aplicações são ilimitadas, basta **saber adequar seu cenário com a tecnologia que melhor atende**.
+> O código está em minúsculas e sem `Pretty Printer`: como ABAP não é *case sensitive* e o editor já destaca as palavras reservadas, preferi manter assim.
+
+## Como usar ##
+
+1. Na transação `SE38`, crie um programa executável (ex.: `ZNAVTREE`) e cole o conteúdo de [navtree.abap](navtree.abap). Ajuste o nome na instrução `report` se necessário.
+2. Em *Elementos de texto*, crie o símbolo de texto `001` (título do bloco da tela de seleção) e, se quiser, os textos de seleção para `CARRID`, `CONNID` e `FLDATE` (pode usar *Referência do dicionário*).
+3. Ative e execute. Se as tabelas `SCARR`/`SFLIGHT` estiverem vazias, gere os dados de demonstração com o report `SAPBC_DATA_GENERATOR`.
+
+Requisitos: SAP NetWeaver/S4 on-premise com o modelo de dados de voos (SFLIGHT) disponível.
 
 ## Informações Exibidas ##
 Uma tela de seleção com as principais chaves é exibida.
@@ -45,9 +52,9 @@ Alguns métodos estão sem desenvolvimento, mas eu preferi manter para possívei
 	* [add_items](#add_items)
 	* [change](#change)
 	* [del_items](#del_items)  
-	* [organize](#add_items)
+	* [organize](#organize)
 	* [process](#process)
-	* [search](#del_items)  
+	* [search](#search)  
 
 ### public section ###
 
@@ -295,7 +302,6 @@ Ao clicar no ícone, quando já foi expandido, o usuário pode também recolher 
     endif .
 
   endmethod .
-
 ```
 
 #### organize ####
@@ -408,3 +414,7 @@ Este é responsável pelo acesso as tabelas e busca das informações no banco d
 
   endmethod.
 ```
+
+## Licença ##
+
+Distribuído sob a licença MIT. Veja [LICENSE](LICENSE).
